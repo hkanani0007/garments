@@ -74,12 +74,16 @@
         </span>
       </template>
 
+      <template #cell-mobile="{ row }">
+        <span class="text-slate-600 dark:text-slate-400 font-medium">{{ row.mobile || '-' }}</span>
+      </template>
+
       <template #cell-status="{ row }">
         <StatusBadge :status="row.status" />
       </template>
 
       <template #cell-created_at="{ row }">
-        {{ formatDate(row.created_at) }}
+        <span class="text-slate-600 dark:text-slate-400 capitalize">{{ formatDate(row.created_at) }}</span>
       </template>
 
       <template #cell-actions="{ row }">
@@ -140,6 +144,28 @@
         </div>
       </template>
     </Modal>
+
+    <!-- Approve Modal -->
+    <Modal :show="showApproveModal" title="Approve User Profile" size="sm" @close="showApproveModal = false">
+      <div class="space-y-4">
+        <div>
+          <label class="label text-slate-500 dark:text-slate-400 font-semibold mb-1">Final Role Assignment</label>
+          <p class="text-xs text-slate-400 mb-3">Select the verified role for this user</p>
+          <select v-model="approveForm.user_type" class="input-field">
+            <option v-for="(label, key) in userTypeLabels" :key="key" :value="key">{{ label }}</option>
+          </select>
+        </div>
+      </div>
+      <template #footer>
+        <div class="flex justify-end gap-3">
+          <button @click="showApproveModal = false" class="btn-secondary px-6">Cancel</button>
+          <button @click="confirmApprove" class="btn-primary flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 border-none px-6" :disabled="approveLoading">
+            <svg v-if="approveLoading" class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+            Confirm Approve
+          </button>
+        </div>
+      </template>
+    </Modal>
   </div>
 </template>
 
@@ -165,6 +191,11 @@ const showRejectModal = ref(false)
 const rejectLoading = ref(false)
 const rejectUserId = ref(null)
 const rejectForm = reactive({ step: 'personal_details', reason: '' })
+
+const showApproveModal = ref(false)
+const approveLoading = ref(false)
+const approveUserId = ref(null)
+const approveForm = reactive({ user_type: '' })
 
 let debounceTimer = null
 
@@ -262,12 +293,22 @@ async function fetchUsers() {
 }
 
 async function quickApprove(user) {
+  approveUserId.value = user.id
+  approveForm.user_type = user.user_type || 'cutting_master'
+  showApproveModal.value = true
+}
+
+async function confirmApprove() {
+  approveLoading.value = true
   try {
-    await api.post(`/admin/users/${user.id}/approve`)
-    toast.success(`${user.name} approved successfully`)
+    await api.post(`/admin/users/${approveUserId.value}/approve`, { user_type: approveForm.user_type })
+    toast.success(`User approved successfully`)
+    showApproveModal.value = false
     fetchUsers()
   } catch (err) {
     toast.error(err.response?.data?.message || 'Failed to approve user')
+  } finally {
+    approveLoading.value = false
   }
 }
 

@@ -109,11 +109,24 @@
         <template #cell-d_number="{ row }">
           <span class="font-mono font-medium text-indigo-600 dark:text-indigo-400">{{ row.d_number }}</span>
         </template>
-        <template #cell-kariger="{ row }">₹{{ row.kariger || '-' }}</template>
-        <template #cell-thread_cutting="{ row }">₹{{ row.thread_cutting || '-' }}</template>
-        <template #cell-button_gaj="{ row }">₹{{ row.button_gaj || '-' }}</template>
-        <template #cell-handwork="{ row }">₹{{ row.handwork || '-' }}</template>
-        <template #cell-press="{ row }">₹{{ row.press || '-' }}</template>
+        <template #cell-fabric_name="{ row }">
+          <span class="text-slate-600 dark:text-slate-400">{{ row.fabric_name }}</span>
+        </template>
+        <template #cell-kariger_rate="{ row }">
+          <span class="text-slate-700 dark:text-slate-300">₹{{ row.kariger_rate || '-' }}</span>
+        </template>
+        <template #cell-thread_cutting_rate="{ row }">
+          <span class="text-slate-700 dark:text-slate-300">₹{{ row.thread_cutting_rate || '-' }}</span>
+        </template>
+        <template #cell-button_rate="{ row }">
+          <span class="text-slate-700 dark:text-slate-300">₹{{ row.button_rate || '-' }}</span>
+        </template>
+        <template #cell-handwork_rate="{ row }">
+          <span class="text-slate-700 dark:text-slate-300">₹{{ row.handwork_rate || '-' }}</span>
+        </template>
+        <template #cell-press_rate="{ row }">
+          <span class="text-slate-700 dark:text-slate-300">₹{{ row.press_rate || '-' }}</span>
+        </template>
         <template #cell-actions="{ row }">
           <button @click.stop="deleteOverride(row)" class="p-1.5 text-slate-400 hover:text-red-500 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
             <TrashIcon class="w-4 h-4" />
@@ -143,26 +156,26 @@ const searchResults = ref([])
 const selectedProduct = ref(null)
 
 const rateFields = [
-  { key: 'kariger', label: 'Kariger Rate (per piece)' },
-  { key: 'thread_cutting', label: 'Thread Cutting Rate' },
-  { key: 'button_gaj', label: 'Button (Gaj) Rate' },
-  { key: 'handwork', label: 'Hand Work Rate' },
-  { key: 'press', label: 'Press Rate' }
+  { key: 'kariger_rate', label: 'Kariger Rate (per piece)' },
+  { key: 'thread_cutting_rate', label: 'Thread Cutting Rate' },
+  { key: 'button_rate', label: 'Button (Gaj) Rate' },
+  { key: 'handwork_rate', label: 'Hand Work Rate' },
+  { key: 'press_rate', label: 'Press Rate' }
 ]
 
 const overrideColumns = [
   { key: 'd_number', label: 'D. Number' },
   { key: 'fabric_name', label: 'Fabric Name' },
-  { key: 'kariger', label: 'Kariger' },
-  { key: 'thread_cutting', label: 'Thread' },
-  { key: 'button_gaj', label: 'Button' },
-  { key: 'handwork', label: 'Handwork' },
-  { key: 'press', label: 'Press' },
+  { key: 'kariger_rate', label: 'Kariger' },
+  { key: 'thread_cutting_rate', label: 'Thread' },
+  { key: 'button_rate', label: 'Button' },
+  { key: 'handwork_rate', label: 'Handwork' },
+  { key: 'press_rate', label: 'Press' },
   { key: 'actions', label: '', width: '50px' }
 ]
 
-const globalRates = reactive({ kariger: '', thread_cutting: '', button_gaj: '', handwork: '', press: '' })
-const productRates = reactive({ kariger: '', thread_cutting: '', button_gaj: '', handwork: '', press: '' })
+const globalRates = reactive({ kariger_rate: '', thread_cutting_rate: '', button_rate: '', handwork_rate: '', press_rate: '' })
+const productRates = reactive({ kariger_rate: '', thread_cutting_rate: '', button_rate: '', handwork_rate: '', press_rate: '' })
 const overrides = ref([])
 
 let searchTimer = null
@@ -208,13 +221,19 @@ function selectProduct(product) {
   selectedProduct.value = product
   searchResults.value = []
   productSearch.value = ''
-  Object.assign(productRates, { kariger: '', thread_cutting: '', button_gaj: '', handwork: '', press: '' })
+  Object.assign(productRates, { kariger_rate: '', thread_cutting_rate: '', button_rate: '', handwork_rate: '', press_rate: '' })
   if (product.rates) Object.assign(productRates, product.rates)
 }
 
 function selectOverride(row) {
   selectedProduct.value = row
-  Object.assign(productRates, { kariger: row.kariger, thread_cutting: row.thread_cutting, button_gaj: row.button_gaj, handwork: row.handwork, press: row.press })
+  Object.assign(productRates, { 
+    kariger_rate: row.kariger_rate, 
+    thread_cutting_rate: row.thread_cutting_rate, 
+    button_rate: row.button_rate, 
+    handwork_rate: row.handwork_rate, 
+    press_rate: row.press_rate 
+  })
 }
 
 async function saveProductRates() {

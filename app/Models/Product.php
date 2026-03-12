@@ -49,9 +49,9 @@ class Product extends Model
         return $this->hasMany(QCProcess::class);
     }
 
-    public function rateSettings()
+    public function rates()
     {
-        return $this->hasMany(RateSetting::class);
+        return $this->hasOne(RateSetting::class);
     }
 
     public function creator()

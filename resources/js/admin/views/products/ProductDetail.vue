@@ -130,7 +130,13 @@ const loading = ref(true)
 const product = ref({})
 const workflowStages = ref([])
 const activeTab = ref('rates')
-const rates = reactive({ kariger: '', thread_cutting: '', button_gaj: '', handwork: '', press: '' })
+const rates = reactive({ 
+  kariger_rate: '', 
+  thread_cutting_rate: '', 
+  button_rate: '', 
+  handwork_rate: '', 
+  press_rate: '' 
+})
 const savingRates = ref(false)
 const activityLogs = ref([])
 
@@ -140,11 +146,11 @@ const bottomTabs = [
 ]
 
 const rateFields = [
-  { key: 'kariger', label: 'Kariger Rate (per piece)' },
-  { key: 'thread_cutting', label: 'Thread Cutting Rate' },
-  { key: 'button_gaj', label: 'Button (Gaj) Rate' },
-  { key: 'handwork', label: 'Hand Work Rate' },
-  { key: 'press', label: 'Press Rate' }
+  { key: 'kariger_rate', label: 'Kariger Rate (per piece)' },
+  { key: 'thread_cutting_rate', label: 'Thread Cutting Rate' },
+  { key: 'button_rate', label: 'Button (Gaj) Rate' },
+  { key: 'handwork_rate', label: 'Hand Work Rate' },
+  { key: 'press_rate', label: 'Press Rate' }
 ]
 
 const defaultWorkflowStages = [

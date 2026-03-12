@@ -10,10 +10,24 @@ class RateSettingController extends Controller
 {
     public function index()
     {
-        $rates = RateSetting::all();
+        $global = RateSetting::whereNull('product_id')->first();
+        $overrides = RateSetting::whereNotNull('product_id')
+            ->with('product:id,d_number,fabric_name,category')
+            ->get()
+            ->map(function ($rate) {
+                return array_merge($rate->toArray(), [
+                    'd_number' => $rate->product->d_number ?? '-',
+                    'fabric_name' => $rate->product->fabric_name ?? '-',
+                    'category' => $rate->product->category ?? '-',
+                ]);
+            });
+
         return response()->json([
             'success' => true,
-            'data' => $rates
+            'data' => [
+                'global' => $global,
+                'overrides' => $overrides
+            ]
         ]);
     }
 

@@ -45,7 +45,7 @@
             class="theme-table-row transition-colors cursor-pointer"
             @click="$emit('row-click', row)"
           >
-            <td v-for="col in columns" :key="col.key" class="px-4 py-3" style="color: var(--text-primary-light);">
+            <td v-for="col in columns" :key="col.key" class="px-4 py-3 text-slate-700 dark:text-slate-300">
               <slot :name="'cell-' + col.key" :row="row" :value="row[col.key]">
                 {{ row[col.key] }}
               </slot>

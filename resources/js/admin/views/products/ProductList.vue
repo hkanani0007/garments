@@ -38,6 +38,14 @@
         <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">{{ row.d_number }}</span>
       </template>
 
+      <template #cell-vendor_code="{ row }">
+        <span class="text-slate-600 dark:text-slate-400 font-medium">{{ row.vendor_code }}</span>
+      </template>
+
+      <template #cell-fabric_name="{ row }">
+        <span class="text-slate-600 dark:text-slate-400">{{ row.fabric_name }}</span>
+      </template>
+
       <template #cell-category="{ row }">
         <span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs rounded-full">{{ row.category }}</span>
       </template>
@@ -55,11 +63,11 @@
       </template>
 
       <template #cell-total_pieces="{ row }">
-        <span class="font-semibold">{{ row.total_pieces?.toLocaleString('en-IN') }}</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">{{ row.total_pieces?.toLocaleString('en-IN') }}</span>
       </template>
 
       <template #cell-created_at="{ row }">
-        {{ formatDate(row.created_at) }}
+        <span class="text-slate-600 dark:text-slate-400">{{ formatDate(row.created_at) }}</span>
       </template>
 
       <template #cell-workflow_status="{ row }">
